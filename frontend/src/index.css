@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #070B14;
+  --surface: #0D1321;
+  --surface2: #111827;
+  --border: #1A2235;
+  --border2: #1F2D45;
+  --accent: #6366F1;
+  --accent-soft: #818CF8;
+  --accent-glow: rgba(99, 102, 241, 0.25);
+  --accent-glow2: rgba(99, 102, 241, 0.08);
+  --dead: #F59E0B;
+  --dead-glow: rgba(245, 158, 11, 0.2);
+  --success: #10B981;
+  --success-glow: rgba(16, 185, 129, 0.15);
+  --danger: #EF4444;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
+  --text-dim: #334155;
+  --agent-ingestion: #3B82F6;
+  --agent-graph: #8B5CF6;
+  --agent-history: #14B8A6;
+  --agent-maintenance: #10B981;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  text-align: left;
+  border: none;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* ── Animations ────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes pulseBig {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nodeAppear {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 12px var(--accent-glow); }
+  50%       { box-shadow: 0 0 24px var(--accent-glow), 0 0 48px rgba(99,102,241,0.1); }
+}
+
+@keyframes deadGlow {
+  0%, 100% { box-shadow: 0 0 10px var(--dead-glow); }
+  50%       { box-shadow: 0 0 20px var(--dead-glow), 0 0 40px rgba(245,158,11,0.08); }
+}
+
+@keyframes streamIn {
+  from { opacity: 0; transform: translateX(-12px); max-height: 0; }
+  to   { opacity: 1; transform: translateX(0);   max-height: 200px; }
+}
+
+@keyframes bandPulse {
+  0%, 100% { background: rgba(99,102,241,0.06); }
+  50%       { background: rgba(99,102,241,0.12); }
+}
+
+/* ── Utility classes ───────────────────────── */
+.fade-in         { animation: fadeIn 0.35s ease forwards; }
+.fade-in-left    { animation: fadeInLeft 0.3s ease forwards; }
+.stream-in       { animation: streamIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+.node-appear     { animation: nodeAppear 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.glow-pulse      { animation: glowPulse 2.5s ease-in-out infinite; }
+.dead-glow       { animation: deadGlow 2s ease-in-out infinite; }
+
+/* ── ReactFlow overrides ───────────────────── */
+.react-flow__attribution { display: none !important; }
+
+.react-flow__edge-path {
+  filter: drop-shadow(0 0 3px rgba(99,102,241,0.4));
+}
+
+.react-flow__handle {
+  border: none !important;
+  width: 6px !important;
+  height: 6px !important;
+  background: var(--accent) !important;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+
+.react-flow__controls {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  transition: background 0.15s, color 0.15s !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--surface2) !important;
+  color: var(--text) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__minimap {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+}
+
+.react-flow__background {
+  background: var(--bg) !important;
+}
